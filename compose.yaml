@@ -1,0 +1,30 @@
+services:
+  agentops:
+    build:
+      context: .
+    image: agentops-workbench:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      AGENTOPS_ENVIRONMENT: development
+      AGENTOPS_PROVIDER: ollama
+      AGENTOPS_EMBEDDING_PROVIDER: ollama
+      AGENTOPS_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      AGENTOPS_OLLAMA_CHAT_MODEL: ${AGENTOPS_OLLAMA_CHAT_MODEL:-qwen3.5:9b}
+      AGENTOPS_OLLAMA_EMBEDDING_MODEL: ${AGENTOPS_OLLAMA_EMBEDDING_MODEL:-nomic-embed-text:latest}
+      AGENTOPS_REQUEST_TIMEOUT_SECONDS: 120
+      AGENTOPS_API_ENABLED: ${AGENTOPS_API_ENABLED:-false}
+      AGENTOPS_API_LABEL: ${AGENTOPS_API_LABEL:-OpenAI-compatible API}
+      AGENTOPS_API_BASE_URL: ${AGENTOPS_API_BASE_URL:-http://host.docker.internal:1234/v1}
+      AGENTOPS_API_KEY: ${AGENTOPS_API_KEY:-}
+      AGENTOPS_API_MODELS: ${AGENTOPS_API_MODELS:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - agentops-runtime:/app/runtime-data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  agentops-runtime:

@@ -1,0 +1,6 @@
+{"timestamp":"2026-06-24T17:35:00Z","service":"catalog-api","level":"INFO","message":"Application version 1.12.5 healthy with pool size 10","source":"app.log","line":92}
+{"timestamp":"2026-06-24T17:48:17Z","service":"catalog-api","level":"INFO","message":"Request rate increased from 80 to 310 requests per second","source":"metrics.log","line":144}
+{"timestamp":"2026-06-24T17:49:03Z","service":"catalog-api","level":"WARN","message":"Database pool exhausted: 10 connections active and 24 waiting","source":"database.log","line":271}
+{"timestamp":"2026-06-24T17:49:08Z","service":"catalog-api","level":"ERROR","message":"Connection acquire timeout after 2000 ms","source":"database.log","line":279}
+{"timestamp":"2026-06-24T17:49:09Z","service":"catalog-api","level":"ERROR","message":"GET /catalog returned 503 after connection acquire timeout","source":"access.log","line":3981}
+{"timestamp":"2026-06-24T18:12:40Z","service":"catalog-api","level":"INFO","message":"Request rate returned below 100 requests per second","source":"metrics.log","line":203}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "database-port-mismatch",
+    "title": "Database port mismatch after deployment",
+    "summary": "checkout-api begins returning HTTP 500 responses immediately after a deployment.",
+    "service": "checkout-api",
+    "start_time": "2026-06-12T14:20:00Z",
+    "end_time": "2026-06-12T15:00:00Z",
+    "default_question": "Why did checkout-api start returning HTTP 500 errors after the latest deployment?",
+    "log_keywords": ["connection refused", "database"],
+    "runbook_query": "database connection refused configuration port deployment"
+  },
+  {
+    "id": "upstream-timeout",
+    "title": "Payment provider latency and timeouts",
+    "summary": "payment-api latency rises without a corresponding application deployment.",
+    "service": "payment-api",
+    "start_time": "2026-06-18T09:00:00Z",
+    "end_time": "2026-06-18T10:00:00Z",
+    "default_question": "What caused payment-api requests to time out this morning?",
+    "log_keywords": ["upstream timeout", "provider latency"],
+    "runbook_query": "upstream dependency timeout latency circuit breaker"
+  },
+  {
+    "id": "connection-pool-exhaustion",
+    "title": "Connection pool exhaustion under load",
+    "summary": "catalog-api becomes intermittently unavailable during a traffic increase.",
+    "service": "catalog-api",
+    "start_time": "2026-06-24T17:30:00Z",
+    "end_time": "2026-06-24T18:30:00Z",
+    "default_question": "Why did catalog-api become unreliable during the evening traffic spike?",
+    "log_keywords": ["pool exhausted", "acquire timeout"],
+    "runbook_query": "database connection pool exhausted traffic saturation"
+  }
+]

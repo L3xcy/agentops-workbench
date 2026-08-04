@@ -1,0 +1,6 @@
+{"timestamp":"2026-06-12T14:24:18Z","service":"checkout-api","level":"INFO","message":"Application version 2.4.0 started","source":"app.log","line":41}
+{"timestamp":"2026-06-12T14:24:20Z","service":"checkout-api","level":"INFO","message":"Database target resolved as orders-db:5432","source":"app.log","line":48}
+{"timestamp":"2026-06-12T14:24:21Z","service":"checkout-api","level":"ERROR","message":"Database connection refused for orders-db:5432","source":"app.log","line":53}
+{"timestamp":"2026-06-12T14:24:21Z","service":"checkout-api","level":"ERROR","message":"POST /checkout returned 500 because database session creation failed","source":"access.log","line":812}
+{"timestamp":"2026-06-12T14:25:03Z","service":"checkout-api","level":"WARN","message":"Database retry 3 of 3 failed with connection refused","source":"app.log","line":67}
+{"timestamp":"2026-06-12T14:26:14Z","service":"checkout-api","level":"ERROR","message":"POST /checkout returned 500 because database session creation failed","source":"access.log","line":843}

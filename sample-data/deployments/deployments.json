@@ -1,0 +1,32 @@
+[
+  {
+    "id": "deploy-checkout-240",
+    "service": "checkout-api",
+    "version": "2.4.0",
+    "commit": "a12bc3d",
+    "environment": "staging",
+    "started_at": "2026-06-12T14:22:00Z",
+    "completed_at": "2026-06-12T14:24:12Z",
+    "status": "completed"
+  },
+  {
+    "id": "deploy-payment-382",
+    "service": "payment-api",
+    "version": "3.8.2",
+    "commit": "b47da81",
+    "environment": "staging",
+    "started_at": "2026-06-17T16:00:00Z",
+    "completed_at": "2026-06-17T16:02:31Z",
+    "status": "completed"
+  },
+  {
+    "id": "deploy-catalog-1125",
+    "service": "catalog-api",
+    "version": "1.12.5",
+    "commit": "c91ef02",
+    "environment": "staging",
+    "started_at": "2026-06-23T11:10:00Z",
+    "completed_at": "2026-06-23T11:12:06Z",
+    "status": "completed"
+  }
+]

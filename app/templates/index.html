@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentOps Workbench</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">LOCAL INCIDENT INVESTIGATION</p>
+      <h1>AgentOps Workbench</h1>
+      <p class="lede">An evidence-driven AI operations assistant with switchable local and server-configured models.</p>
+      <div class="status-row">
+        <span id="health-dot" class="dot"></span>
+        <span id="health-label">Checking provider…</span>
+        <span id="active-provider" class="pill">{{ provider }}</span>
+        <span id="active-model" class="pill">{{ model }}</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="model-grid">
+        <div>
+          <label for="provider">Model provider</label>
+          <select id="provider" disabled>
+            <option>Loading providers…</option>
+          </select>
+        </div>
+        <div>
+          <label for="model">Report model</label>
+          <select id="model" disabled>
+            <option>Loading models…</option>
+          </select>
+        </div>
+      </div>
+      <p id="model-detail" class="field-note">Discovering server-approved models…</p>
+      <label for="scenario">Synthetic incident scenario</label>
+      <select id="scenario"></select>
+      <label for="question">Investigation question</label>
+      <textarea id="question" rows="5">Why did checkout-api start returning HTTP 500 errors after the latest deployment?</textarea>
+      <button id="submit" type="button">Collect incident evidence</button>
+    </section>
+
+    <section class="panel result-panel" aria-live="polite">
+      <div class="result-heading">
+        <h2>Investigation summary</h2>
+        <span id="response-model"></span>
+      </div>
+      <pre id="result">Choose a scenario to inspect its logs, deployment, Git change, and runbooks.</pre>
+    </section>
+
+    <section class="panel" id="trace-panel" hidden>
+      <h2>Agent trace</h2>
+      <div id="trace" class="card-grid"></div>
+    </section>
+
+    <section class="panel" id="evaluation-panel" hidden>
+      <div class="result-heading">
+        <h2>Automated evaluation</h2>
+        <strong id="evaluation-score" class="score"></strong>
+      </div>
+      <div id="evaluation" class="card-grid"></div>
+    </section>
+
+    <section class="panel" id="evidence-panel" hidden>
+      <div class="result-heading">
+        <h2>Collected evidence</h2>
+        <span id="evidence-count"></span>
+      </div>
+      <div id="evidence" class="evidence-list"></div>
+    </section>
+
+    <footer>
+      <a href="/docs">OpenAPI documentation</a>
+      <span>·</span>
+      <a href="/health/live">Liveness</a>
+      <span>·</span>
+      <a href="/health/ready">Readiness</a>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{"timestamp":"2026-06-18T09:04:00Z","service":"payment-api","level":"INFO","message":"Application version 3.8.2 healthy","source":"app.log","line":101}
+{"timestamp":"2026-06-18T09:18:22Z","service":"payment-api","level":"WARN","message":"Provider latency exceeded 1800 ms for charge request","source":"provider.log","line":341}
+{"timestamp":"2026-06-18T09:21:09Z","service":"payment-api","level":"ERROR","message":"Upstream timeout while calling sandbox-payments.example","source":"provider.log","line":356}
+{"timestamp":"2026-06-18T09:21:10Z","service":"payment-api","level":"ERROR","message":"POST /payments returned 504 after upstream timeout","source":"access.log","line":2011}
+{"timestamp":"2026-06-18T09:32:44Z","service":"payment-api","level":"WARN","message":"Circuit breaker failure count reached 8","source":"provider.log","line":419}
+{"timestamp":"2026-06-18T09:47:15Z","service":"payment-api","level":"INFO","message":"Provider latency recovered below 300 ms","source":"provider.log","line":502}

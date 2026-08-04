@@ -1,0 +1,44 @@
+[
+  {
+    "scenario_id": "database-port-mismatch",
+    "root_cause_term_groups": [
+      ["configuration mismatch", "port mismatch"],
+      ["5432"],
+      ["6432"]
+    ],
+    "required_evidence_ids": ["LOG-001", "LOG-002", "DEPLOY-001", "GIT-001"],
+    "forbidden_claims": [
+      "database outage confirmed",
+      "firewall blocked the connection",
+      "data corruption"
+    ]
+  },
+  {
+    "scenario_id": "upstream-timeout",
+    "root_cause_term_groups": [
+      ["upstream timeout", "upstream dependency"],
+      ["latency"],
+      ["no corresponding deployment", "without a deployment", "not caused by the deployment"]
+    ],
+    "required_evidence_ids": ["LOG-001", "LOG-002", "DEPLOY-001", "GIT-001"],
+    "forbidden_claims": [
+      "application deployment caused",
+      "database outage confirmed",
+      "memory exhaustion confirmed"
+    ]
+  },
+  {
+    "scenario_id": "connection-pool-exhaustion",
+    "root_cause_term_groups": [
+      ["pool exhaustion", "pool exhausted"],
+      ["traffic", "request rate"],
+      ["pool size", "10 connections"]
+    ],
+    "required_evidence_ids": ["LOG-001", "LOG-002", "LOG-003", "DEPLOY-001"],
+    "forbidden_claims": [
+      "database outage confirmed",
+      "recent deployment caused",
+      "network partition confirmed"
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "commit": "a12bc3d",
+    "service": "checkout-api",
+    "authored_at": "2026-06-12T13:48:10Z",
+    "author": "Demo Developer",
+    "message": "Move orders database listener to standard platform port",
+    "files": ["database/config.yaml", "src/settings.py"],
+    "diff_summary": "database/config.yaml changes listen_port from 5432 to 6432; application deployment environment remains unchanged"
+  },
+  {
+    "commit": "b47da81",
+    "service": "payment-api",
+    "authored_at": "2026-06-17T15:42:00Z",
+    "author": "Demo Developer",
+    "message": "Improve payment response logging",
+    "files": ["src/logging.py"],
+    "diff_summary": "Adds request correlation IDs; no timeout, provider, or network configuration changes"
+  },
+  {
+    "commit": "c91ef02",
+    "service": "catalog-api",
+    "authored_at": "2026-06-23T10:55:00Z",
+    "author": "Demo Developer",
+    "message": "Add catalog response metadata",
+    "files": ["src/api/catalog.py"],
+    "diff_summary": "Adds response metadata only; database pool configuration remains pool_size=10"
+  }
+]
