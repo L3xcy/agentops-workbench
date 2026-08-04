@@ -4,6 +4,18 @@ AgentOps Workbench is an evidence-driven incident investigation assistant with s
 
 No cloud LLM API or API key is required. Ollama remains the recommended private default and exposes its local API at `http://127.0.0.1:11434`.
 
+## Demo
+
+[![AgentOps Workbench model selection and investigation summary](docs/assets/agentops-overview.png)](docs/assets/agentops-full.png)
+
+The interface discovers installed Ollama models, runs a bounded evidence-collection workflow, and identifies every generated report with its selected provider and model. Click the image for the complete investigation view.
+
+### Evidence trace and evaluation
+
+![Agent trace and 100/100 evidence-grounding evaluation](docs/assets/agentops-evaluation.png)
+
+The deterministic trace exposes each read-only investigation step. Generated reports are scored for expected root-cause concepts, critical evidence coverage, citation validity, and known unsupported-claim patterns.
+
 ## Milestone status
 
 - [x] FastAPI application skeleton
